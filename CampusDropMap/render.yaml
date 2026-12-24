@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: campusdropmap
+    runtime: node
+    plan: free
+    buildCommand: npm ci && g++ -std=c++17 -O2 -pipe campusdrop.cpp -o campusdrop
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TIDB_HOST
+        sync: false
+      - key: TIDB_PORT
+        value: "4000"
+      - key: TIDB_USER
+        sync: false
+      - key: TIDB_PASSWORD
+        sync: false
+      - key: TIDB_DATABASE
+        value: campusdrop
