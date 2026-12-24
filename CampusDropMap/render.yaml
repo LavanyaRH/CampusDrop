@@ -1,7 +1,9 @@
+
 services:
   - type: web
     name: campusdropmap
     runtime: node
+    rootDir: CampusDropMap
     plan: free
     buildCommand: npm ci && g++ -std=c++17 -O2 -pipe campusdrop.cpp -o campusdrop
     startCommand: npm start
